@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block metadescription %}
+This is the shopping cart page. Proceed to review your items and place the order.
+{% endblock %}
+
+{% block title %}
+Cart - Petal & Pot
+{% endblock %}
+
+{% block content %}
+{% if not cart_items %}
+<div class="text-center py-5">
+    <h1 class="my_title">Your shopping cart is empty</h1>
+    <p class="mt-3">
+        Please click <a href="{% url 'shop:all_products' %}">here</a> to continue shopping.
+    </p>
+</div>
+{% else %}
+
+<section class="cart-section py-5">
+  <div class="container">
+    <h1 class="text-center mb-5">Your Shopping Cart</h1>
+
+    <div class="row">
+      <!-- Cart Items -->
+      <div class="col-12 col-lg-6 mb-4">
+        <div class="card cart-card shadow-sm">
+          <div class="card-header text-white bg-purple fw-bold">Your Items</div>
+          <div class="card-body p-0">
+            <table class="table mb-0 align-middle">
+              <tbody>
+                {% for cart_item in cart_items %}
+                <tr>
+                  <td style="width:90px;">
+                    <a href="{{ cart_item.product.get_absolute_url }}">
+                      {% if cart_item.product.image %}
+                      <img src="{{ cart_item.product.image.url }}" alt="{{ cart_item.product.name }}"
+                           class="img-thumbnail"
+                           style="width:80px; height:80px; object-fit:cover;">
+                      {% else %}
+                      <img src="{% static 'img/placeholder.png' %}" alt="No image available"
+                           class="img-thumbnail"
+                           style="width:80px; height:80px; object-fit:cover;">
+                      {% endif %}
+                    </a>
+                  </td>
+                  <td class="text-start">
+                    <strong>{{ cart_item.product.name }}</strong><br>
+                    <small>€{{ cart_item.product.price }} each</small><br>
+                    <small>Qty: {{ cart_item.quantity }}</small>
+                  </td>
+                  <td class="text-end">€{{ cart_item.sub_total }}</td>
+                  <td class="text-center">
+                    {% if cart_item.quantity < cart_item.product.stock %}
+                    <a href="{% url 'cart:add_cart' cart_item.product.id %}" class="icon-btn me-1">
+                      <i class="fas fa-plus-circle"></i>
+                    </a>
+                    {% endif %}
+                    <a href="{% url 'cart:cart_remove' cart_item.product.id %}" class="icon-btn me-1">
+                      <i class="fas fa-minus-circle"></i>
+                    </a>
+                    <a href="{% url 'cart:full_remove' cart_item.product.id %}" class="icon-btn">
+                      <i class="fas fa-trash-alt"></i>
+                    </a>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Checkout Summary -->
+      <div class="col-12 col-lg-6">
+        <div class="card cart-card shadow-sm">
+          <div class="card-header text-white bg-purple fw-bold">Checkout</div>
+          <div class="card-body">
+            <p>Please review your shopping cart items before proceeding with payment.</p>
+
+            <table class="table text-white">
+              <tbody>
+                {% if voucher %}
+                <tr>
+                  <td>Total</td>
+                  <td class="text-end">€{{ total|floatformat:"2" }}</td>
+                </tr>
+                <tr>
+                  <td>"{{ voucher.code }}" voucher ({{ voucher.discount }}% off)</td>
+                  <td class="text-end text-danger">- €{{ discount|floatformat:"2" }}</td>
+                </tr>
+                <tr class="fw-bold">
+                  <td>New Total</td>
+                  <td class="text-end">€{{ new_total|floatformat:"2" }}</td>
+                </tr>
+                {% else %}
+                <tr class="fw-bold">
+                  <td>Total</td>
+                  <td class="text-end">€{{ total|floatformat:"2" }}</td>
+                </tr>
+                {% endif %}
+              </tbody>
+            </table>
+
+            <!-- Voucher form -->
+            <form action="{% url 'vouchers:apply' %}" method="post" class="mb-3">
+              {% csrf_token %}
+              {{ voucher_apply_form }}
+              <input type="submit" value="Apply" >
+            </form>
+
+            <!-- Payment -->
+            <form action="{% url 'cart:cart_detail' %}" method="POST" class="mb-3">
+              {% csrf_token %}
+              <button class="btn btn-primary w-100" type="submit">
+                Pay with card
+              </button>
+            </form>
+
+            {% if error %}
+            <p class="text-danger">Error: {{ error }}</p>
+            {% endif %}
+
+            <!-- Continue Shopping -->
+            <a href="{% url 'shop:all_products' %}" class="btn btn-secondary w-100">
+              Continue Shopping
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endif %}
+{% endblock %}
+
+

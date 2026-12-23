@@ -1,0 +1,158 @@
+[
+  {
+    "model": "shop.category",
+    "pk": "575ba5b4-576b-4219-abe7-398b82caa556",
+    "fields": {
+      "name": "Indoor Plants",
+      "description": "Bring nature inside with easy-to-care plants that thrive indoors.",
+      "image": "category/image_2025-08-27_175903499.png"
+    }
+  },
+  {
+    "model": "shop.category",
+    "pk": "640cb804-3e34-4a30-b3c1-94ad4fbd5c40",
+    "fields": {
+      "name": "Outdoor Plants",
+      "description": "Perfect for patios, gardens, and landscapes with colorful blooms and greenery.",
+      "image": "category/image_2025-08-27_175947312.png"
+    }
+  },
+  {
+    "model": "shop.category",
+    "pk": "055f01a6-5673-470b-9b81-71251c8f9b78",
+    "fields": {
+      "name": "Gardening Tools",
+      "description": "Essential tools for every gardener, from beginners to experts.",
+      "image": "category/image_2025-08-27_180016076.png"
+    }
+  },
+  {
+    "model": "shop.category",
+    "pk": "66c45e66-0c06-4ead-ad9e-f81696e5e770",
+    "fields": {
+      "name": "Watering & Irrigation",
+      "description": "Keep your plants healthy and hydrated with efficient watering solutions.",
+      "image": "category/image_2025-08-27_180044853.png"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": "6389b831-6638-475a-af4f-3754fcd37672",
+    "fields": {
+      "name": "Pruning Shears",
+      "description": "Sharp, durable scissors for trimming stems and branches.",
+      "price": "14.99",
+      "stock": 20,
+      "available": true,
+      "created": "2025-08-27T17:01:32.956742Z",
+      "updated": "2025-08-27T17:01:32.956742Z",
+      "image": "product/image_2025-08-27_180131674.png",
+      "category": "055f01a6-5673-470b-9b81-71251c8f9b78"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": "8a18e8da-5abe-479f-bfca-57a15da7f334",
+    "fields": {
+      "name": "Hand Trowel",
+      "description": "Handy tool for digging small holes and transplanting plants.",
+      "price": "9.99",
+      "stock": 17,
+      "available": true,
+      "created": "2025-08-27T17:02:03.668605Z",
+      "updated": "2025-08-28T20:29:31.256757Z",
+      "image": "product/image_2025-08-27_180153898.png",
+      "category": "055f01a6-5673-470b-9b81-71251c8f9b78"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": "f9e4740d-d138-444c-a095-d1ee00095672",
+    "fields": {
+      "name": "Garden Fork",
+      "description": "Strong fork for loosening soil and turning compost.",
+      "price": "19.99",
+      "stock": 25,
+      "available": true,
+      "created": "2025-08-27T17:02:31.371332Z",
+      "updated": "2025-08-27T17:03:18.112399Z",
+      "image": "product/image_2025-08-27_180225344.png",
+      "category": "055f01a6-5673-470b-9b81-71251c8f9b78"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": "1dcc6f5d-3dd4-48d1-8b83-ee6b62de2bbe",
+    "fields": {
+      "name": "Snake Plant",
+      "description": "A hardy, air-purifying plant with tall, upright leaves that tolerates low light.",
+      "price": "56.99",
+      "stock": 18,
+      "available": true,
+      "created": "2025-08-27T17:03:05.992310Z",
+      "updated": "2025-08-27T17:03:05.992310Z",
+      "image": "product/image_2025-08-27_180252559.png",
+      "category": "575ba5b4-576b-4219-abe7-398b82caa556"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": "b30149b7-2bd7-4cdb-b3e3-f5fc34150b43",
+    "fields": {
+      "name": "Peace Lily",
+      "description": "Elegant white blooms that brighten rooms and also clean indoor air.",
+      "price": "60",
+      "stock": 12,
+      "available": true,
+      "created": "2025-08-27T17:03:56.267581Z",
+      "updated": "2025-08-27T17:03:56.267581Z",
+      "image": "product/image_2025-08-27_180344040.png",
+      "category": "575ba5b4-576b-4219-abe7-398b82caa556"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": "25c96954-5859-4f16-9724-3d7d6ab15630",
+    "fields": {
+      "name": "Spider Plant",
+      "description": "Fast-growing plant with striped green leaves and \u201cbaby\u201d offshoots.",
+      "price": "5.99",
+      "stock": 213,
+      "available": true,
+      "created": "2025-08-27T17:04:26.361227Z",
+      "updated": "2025-08-27T17:04:26.361227Z",
+      "image": "product/image_2025-08-27_180416307.png",
+      "category": "575ba5b4-576b-4219-abe7-398b82caa556"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": "600521b2-0923-413b-934c-c978dabf0589",
+    "fields": {
+      "name": "Rose Bush",
+      "description": "Classic, fragrant roses in multiple colors for any garden.",
+      "price": "45.99",
+      "stock": 67,
+      "available": true,
+      "created": "2025-08-27T17:04:57.299225Z",
+      "updated": "2025-08-27T17:06:02.807558Z",
+      "image": "product/image_2025-08-27_180602111.png",
+      "category": "640cb804-3e34-4a30-b3c1-94ad4fbd5c40"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": "abd55da5-a4f4-44f8-8db0-265075fcef61",
+    "fields": {
+      "name": "Watering Cans",
+      "description": "Classic can with a spout for gentle watering.",
+      "price": "3.99",
+      "stock": 122,
+      "available": true,
+      "created": "2025-08-27T17:05:33.561329Z",
+      "updated": "2025-08-28T17:47:50.496457Z",
+      "image": "product/image_2025-08-27_180525296.png",
+      "category": "66c45e66-0c06-4ead-ad9e-f81696e5e770"
+    }
+  }
+]

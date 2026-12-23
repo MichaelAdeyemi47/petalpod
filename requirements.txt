@@ -1,0 +1,5 @@
+Django>=5.2,<5.3
+django-crispy-forms==2.3
+crispy-bootstrap5==2024.10
+pillow>=11.0
+stripe==11.3.0

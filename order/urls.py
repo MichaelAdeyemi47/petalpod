@@ -1,0 +1,12 @@
+from django.urls import path
+from . import views
+
+app_name = "order"
+
+urlpatterns = [
+    path("thanks/<int:order_id>/", views.thanks, name="thanks"),
+    path("history/", views.OrderHistory.as_view(), name="order_history"),
+    path("<int:order_id>/", views.OrderDetail.as_view(), name="order_detail"),
+    path("<int:order_id>/cancel/", views.CancelOrder.as_view(), name="cancel_order"),
+    path("cancelled/", views.order_cancelled, name="order_cancelled"),
+]
