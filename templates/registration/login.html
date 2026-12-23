@@ -1,0 +1,33 @@
+{% load crispy_forms_tags %}{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Petal & Pot</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container py-5">
+  <div class="card shadow-sm mx-auto" style="max-width:480px;">
+    <div class="card-body">
+      <h1 class="h4 text-center mb-4">Sign in to Petal & Pot</h1>
+
+      {% if form.errors %}
+        <div class="alert alert-danger">Please check your email/username and password.</div>
+      {% endif %}
+
+      <form method="post" action="{% url 'accounts:login' %}">
+        {% csrf_token %}
+        {{ form|crispy }}
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+        <button class="btn btn-primary w-100 mt-2" type="submit">Log in</button>
+      </form>
+      <div class="mt-2 text-center">
+        <a href="{% url 'accounts:signup' %}">Create a Petal & Pot account</a>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
+

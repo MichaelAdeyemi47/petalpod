@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}Create a New Account{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'accounts/css/signup-neutral.css' %}?v=1">
+{% endblock %}
+
+{% block content %}
+<div class="signup-neutral">
+
+  <div class="surface">
+    <h1 class="title">Create a New Account</h1>
+
+    <p class="intro">
+      Sign up to get a new account with us. Petal & Pot has all your gardening essentials.
+    </p>
+
+    <div class="card">
+
+      {% if form.is_bound and form.errors %}
+        <div class="alert alert-danger" role="alert">
+          Oops! Something's off. Check the form below (red bits).
+        </div>
+      {% endif %}
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+
+        {{ form.username|as_crispy_field }}
+        {% if form.email %}{{ form.email|as_crispy_field }}{% endif %}
+
+        {{ form.password1|as_crispy_field }}
+
+        <div class="password-help">
+          <ul>
+            <li>Your password must contain at least 8 characters.</li>
+          </ul>
+        </div>
+
+        {{ form.password2|as_crispy_field }}
+
+        <button type="submit" class="btn btn-secondary w-100 mt-2 action-btn">
+          Register Account
+        </button>
+      </form>
+
+      <hr class="divider">
+      <p class="signin-cta">
+        Already have an account? <a href="{% url 'accounts:login' %}">Log in</a>.
+      </p>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+
+
+

@@ -1,0 +1,358 @@
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #0b0b14;
+  color: #e6e6e6;
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3, h4 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.navbar {
+  background: #2a0d52 !important;
+  padding: 1rem 3rem;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+.navbar-brand {
+  font-weight: 700;
+  font-size: 20px;
+  color: #fff !important;
+}
+.navbar-nav .nav-link {
+  color: #ddd !important;
+  margin-right: 1.5rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+.navbar-nav .nav-link:hover {
+  color: #fff !important;
+}
+.navbar .btn {
+  border-radius: 30px;
+  padding: 6px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+.btn-outline-light {
+  border: 1px solid #fff;
+  color: #fff;
+  background: transparent;
+}
+.btn-outline-light:hover {
+  background: #fff;
+  color: #2a0d52;
+}
+.btn-primary {
+  background: linear-gradient(90deg, #7b5cf7, #9b6fff);
+  border: none;
+  color: #fff;
+}
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.hero {
+  background: #2a0d52;
+  padding: 8rem 2rem 6rem;
+  text-align: center;
+}
+.hero h1 {
+  font-size: 3.2rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 1rem;
+}
+.hero p {
+  font-size: 1.2rem;
+  color: #ddd;
+  max-width: 700px;
+  margin: 0 auto 2rem;
+}
+.hero .cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+.hero input {
+  background: #111;
+  border: 1px solid #444;
+  border-radius: 30px 0 0 30px;
+  padding: 12px 18px;
+  color: #fff;
+  width: 320px;
+}
+.hero input::placeholder {
+  color: #888;
+}
+.hero button {
+  border-radius: 0 30px 30px 0;
+  padding: 12px 24px;
+  font-weight: 600;
+  background: linear-gradient(90deg, #7b5cf7, #9b6fff);
+  color: #fff;
+  border: none;
+}
+.hero button:hover {
+  opacity: 0.9;
+}
+
+.logos {
+  padding: 3rem 2rem;
+  text-align: center;
+}
+.logos img {
+  max-height: 40px;
+  margin: 1rem 2rem;
+  opacity: 0.7;
+  filter: grayscale(100%);
+  transition: opacity 0.2s ease;
+}
+.logos img:hover {
+  opacity: 1;
+  filter: grayscale(0%);
+}
+
+.products {
+  padding: 4rem 2rem;
+  max-width: 1200px;
+  margin: auto;
+}
+.products h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  font-weight: 700;
+}
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2.5rem;
+}
+.card {
+  border: none;
+  border-radius: 16px;
+  background: #1a1a1a;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-6px);
+}
+.products-grid .card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px 12px 0 0;
+}
+.card-body {
+  padding: 1.5rem;
+  text-align: center;
+}
+.card-body h4 {
+  font-size: 18px;
+  color: #fff;
+  margin-bottom: 0.5rem;
+}
+.card-body p {
+  color: #aaa;
+  font-size: 15px;
+}
+
+.my_image {
+  max-height: 400px;
+  width: auto;
+  object-fit: contain;
+}
+.my_prod_title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.pagination .page-link {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  color: #ccc;
+}
+.pagination .page-link:hover {
+  background: #333;
+  color: #fff;
+}
+.pagination .active .page-link {
+  background: linear-gradient(90deg, #7b5cf7, #9b6fff);
+  border: none;
+  color: #fff;
+}
+
+.cart-card {
+  background: #2a0d52;
+  border: none;
+  color: #fff;
+  border-radius: 12px;
+}
+.cart-card .card-header {
+  background: #7b5cf7;
+  border-bottom: none;
+}
+.icon-btn {
+  color: #bbb;
+  font-size: 18px;
+  transition: color 0.2s ease;
+}
+.icon-btn:hover {
+  color: #9b6fff;
+}
+
+.my_footer {
+  background: #2a0d52;
+  border-top: 1px solid #3a1f66;
+  padding: 3rem 2rem;
+  text-align: center;
+  color: #bbb;
+}
+.my_footer p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.profile-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 70vh;
+}
+.profile-card {
+  max-width: 450px;
+  border-radius: 15px;
+  background: #2a0d52;
+  color: #fff;
+  padding: 30px;
+}
+.profile-card .card-body {
+  padding: 2rem;
+}
+.profile-avatar {
+  color: #9b6fff;
+}
+.profile-card h2 {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+.profile-card p {
+  font-size: 14px;
+}
+.profile-card hr {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  margin: 20px 0;
+}
+.profile-card .btn-danger {
+  border-radius: 8px;
+  background-color: #ff4c4c;
+  border: none;
+}
+.profile-card .btn-danger:hover {
+  background-color: #cc0000;
+}
+.profile-card .btn-primary {
+  background: linear-gradient(90deg, #7b5cf7, #9b6fff);
+  border: none;
+  border-radius: 8px;
+}
+.profile-card form input {
+  margin-bottom: 12px;
+  border-radius: 6px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  width: 100%;
+}
+.profile-card .btn-primary:hover {
+  background: linear-gradient(90deg, #9b6fff, #7b5cf7);
+}
+.profile-card .btn-outline-danger {
+  border-radius: 8px;
+  border: 1px solid #ff6b6b;
+  color: #ff6b6b;
+}
+.profile-card .btn-outline-danger:hover {
+  background-color: #ff6b6b;
+  color: #fff;
+}
+
+.signup-page .student-card {
+  background: #fff !important;
+  color: #000 !important;
+}
+.signup-page label,
+.signup-page .form-label,
+.signup-page .form-check-label {
+  color: #000 !important;
+}
+.signup-page .form-control,
+.signup-page .form-select,
+.signup-page .form-check-input {
+  background-color: #fff !important;
+  color: #000 !important;
+  border: 1px solid #444 !important;
+}
+.signup-page .form-control::placeholder {
+  color: #444 !important;
+  opacity: 1;
+}
+.signup-page .form-control:focus,
+.signup-page .form-select:focus {
+  background-color: #fff !important;
+  color: #000 !important;
+  border-color: #666 !important;
+  box-shadow: none !important;
+}
+.signup-page .btn,
+.signup-page .btn-secondary {
+  color: #000 !important;
+}
+.signup-page .btn-secondary {
+  background-color: #e0e0e0 !important;
+  border-color: #cfcfcf !important;
+}
+.signup-page .btn-secondary:hover {
+  background-color: #d5d5d5 !important;
+  border-color: #bdbdbd !important;
+}
+.signup-page a {
+  color: #000 !important;
+  text-decoration: underline;
+}
+.signup-page a:hover {
+  color: #333 !important;
+}
+.signup-page #hint_id_password1,
+.signup-page #hint_id_password2,
+.signup-page [id^="hint_id_"],
+.signup-page .helptext,
+.signup-page .form-text,
+.signup-page .text-muted {
+  color: #000 !important;
+  opacity: 1 !important;
+}
+.signup-page #hint_id_password2 ul {
+  display: none !important;
+}
+.signup-page #hint_id_password1 ul,
+.signup-page .helptext ul,
+.signup-page .form-text ul {
+  list-style: disc inside;
+  margin-left: 0;
+  padding-left: 0;
+}
+.signup-page #hint_id_password1 li,
+.signup-page .helptext li,
+.signup-page .form-text li {
+  color: #000 !important;
+  margin: 0.15rem 0;
+}

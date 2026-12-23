@@ -1,0 +1,64 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-purple">
+  <div class="container-fluid">
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold" href="{% url 'shop:all_products' %}">Petal & Pot</a>
+
+    <!-- Mobile toggle -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+        <!-- Products page -->
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'shop:category_list' %}">Products</a>
+
+        </li>
+
+        <!-- Cart (only if there are items) -->
+        {% if item_count > 0 %}
+        <li class="nav-item">
+          <a class="nav-link position-relative" href="{% url 'cart:cart_detail' %}">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="badge bg-light text-dark position-absolute top-0 start-100 translate-middle rounded-pill">
+              {{ item_count }}
+            </span>
+          </a>
+        </li>
+        {% endif %}
+      </ul>
+
+      <!-- Search bar -->
+      <form class="d-flex me-3" action="{% url 'search_app:searchResult' %}" method="get">
+        <input class="form-control me-2" type="search" placeholder="Search" name="q">
+        <button class="btn btn-outline-light" type="submit">Search</button>
+      </form>
+
+      <!-- User menu -->
+      <ul class="navbar-nav">
+        {% if user.is_authenticated %}
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="userDropdown" data-bs-toggle="dropdown">
+            Hi, {{ user.username }}
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="{% url 'profile' %}">Profile</a></li>
+            <li>
+              <form method="post" action="{% url 'accounts:logout' %}" class="d-inline">
+                {% csrf_token %}
+                <button type="submit" class="dropdown-item">Sign Out</button>
+              </form>
+            </li>
+          </ul>
+        </li>
+        {% else %}
+        <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Sign In</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'accounts:signup' %}">Sign Up</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>
+

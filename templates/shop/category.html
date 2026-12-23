@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+{% if category %}{{ category.name }} - Petal & Pot{% else %}Our Products - Petal & Pot{% endif %}
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+  {% if category %}
+    <h1>Explore {{ category.name }}</h1>
+    {% if category.description %}
+      <p>{{ category.description }}</p>
+    {% else %}
+      <p>Browse items in this category and find the best for your garden.</p>
+    {% endif %}
+  {% else %}
+    <h1>Find everything for your garden</h1>
+    <p>Explore our collection and discover premium items for all your gardening needs.</p>
+  {% endif %}
+  
+  <!-- Search Bar -->
+  <form class="cta" action="{% url 'search_app:searchResult' %}" method="get">
+    <input type="text" name="q" placeholder="Search for products...">
+    <button type="submit">Search</button>
+  </form>
+</section>
+
+<!-- Products Section -->
+<section class="products py-5">
+  <div class="container">
+    <h2 class="text-center mb-5">
+      {% if category %}{{ category.name }}{% else %}Our Collection{% endif %}
+    </h2>
+    <div class="products-grid">
+      {% for product in prods %}
+      <div class="card text-center shadow-sm p-3">
+        <a href="{{ product.get_absolute_url }}">
+          {% if product.image %}
+          <img src="{{ product.image.url }}" alt="{{ product.name }}"
+               style="max-width: 200px; height: auto;" class="mx-auto d-block mb-3">
+          {% else %}
+          <img src="{% static 'img/placeholder.png' %}" alt="No image available"
+               style="max-width: 200px; height: auto;" class="mx-auto d-block mb-3">
+          {% endif %}
+        </a>
+        <div class="card-body">
+          <!-- Force product name to be dark -->
+          <h4 class="mb-2 text-dark">{{ product.name }}</h4>
+          <p class="fw-bold text-dark">€{{ product.price }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if prods.paginator.num_pages > 1 %}
+    <div class="pagination text-center mt-5">
+      <ul class="pagination justify-content-center">
+        {% if prods.has_previous %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ prods.previous_page_number }}">Previous</a>
+        </li>
+        {% endif %}
+
+        {% for pg in prods.paginator.page_range %}
+        <li class="page-item {% if prods.number == pg %}active{% endif %}">
+          <a class="page-link" href="?page={{ pg }}">{{ pg }}</a>
+        </li>
+        {% endfor %}
+
+        {% if prods.has_next %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ prods.next_page_number }}">Next</a>
+        </li>
+        {% endif %}
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+
